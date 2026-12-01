@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Invitation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: linear-gradient(135deg, #ffe4ec, #fff5f7, #fbd0df);
+            color: #754b5b;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .invitation {
+            width: 100%;
+            max-width: 600px;
+            background: #fffafc;
+            border: 2px solid #e9b9cc;
+            border-radius: 25px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(160, 100, 130, 0.15);
+        }
+
+        .top-decoration {
+            font-size: 30px;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+        }
+
+        .small-title {
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-size: 13px;
+            color: #b77a95;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(40px, 8vw, 65px);
+            color: #bd7895;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: #e6b6ca;
+            margin: 25px auto;
+        }
+
+        .birthday-person {
+            font-size: 35px;
+            color: #9f617d;
+            margin: 20px 0;
+        }
+
+        .details {
+            margin: 30px 0;
+            line-height: 2;
+            font-size: 17px;
+        }
+
+        .details strong {
+            color: #b47791;
+            display: block;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 15px;
+        }
+
+        .countdown-box {
+            background: #fceaf1;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .countdown-title {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #b47791;
+        }
+
+        #countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #a6607f;
+        }
+
+        .rsvp-button {
+            display: inline-block;
+            background: #c889a4;
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .rsvp-button:hover {
+            background: #a96d89;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            font-style: italic;
+            font-size: 15px;
+            margin-top: 25px;
+            color: #b88a9e;
+        }
+
+        @media (max-width: 480px) {
+            .invitation {
+                padding: 35px 20px;
+            }
+
+            .details {
+                font-size: 15px;
+            }
+
+            #countdown {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="invitation">
+
+        <div class="top-decoration">♡ ✧ ♡</div>
+
+        <p class="small-title">You are invited to celebrate</p>
+
+        <h1>Birthday Party</h1>
+
+        <p class="subtitle">Celebrating another year of memories, laughter & love</p>
+
+        <div class="divider"></div>
+
+        <div class="birthday-person">
+            Jane
+        </div>
+
+        <p>Join us for a special day filled with fun, food, and celebration!</p>
+
+        <div class="details">
+
+            <strong>Date</strong>
+            Saturday, December 12, 2026
+
+            <strong>Time</strong>
+            12:00 PM
+
+            <strong>Location</strong>
+            123 Road
+
+        </div>
+
+        <div class="countdown-box">
+            <p class="countdown-title">Countdown to the celebration</p>
+            <div id="countdown">Loading countdown...</div>
+        </div>
+
+        <a class="rsvp-button"
+           href="itsnototter404@gmail.com">
+            RSVP HERE
+        </a>
+
+        <p class="footer">Can't wait to celebrate with you! ♡</p>
+
+    </div>
+
+    <script>
+        const partyDate = new Date("2026-12-12T12:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = partyDate - now;
+
+            if (distance <= 0) {
+                document.getElementById("countdown").innerHTML =
+                    "The celebration is here! 🎉";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((distance / (1000 * 60)) % 60);
+            const seconds = Math.floor((distance / 1000) % 60);
+
+            document.getElementById("countdown").innerHTML =
+                days + " days " +
+                hours + " hours " +
+                minutes + " minutes " +
+                seconds + " seconds";
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+</body>
+</html>
