@@ -1,232 +1,596 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Birthday Invitation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter Wonderland Birthday 🎀</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: Georgia, 'Times New Roman', serif;
-            background: linear-gradient(135deg, #ffe4ec, #fff5f7, #fbd0df);
-            color: #754b5b;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 30px 15px;
-        }
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dceafa, #f5e9f7, #fff0f5);
+    font-family: Georgia, serif;
+    color: #665b83;
+    overflow-x: hidden;
+}
 
-        .invitation {
-            width: 100%;
-            max-width: 600px;
-            background: #fffafc;
-            border: 2px solid #e9b9cc;
-            border-radius: 25px;
-            padding: 45px 30px;
-            text-align: center;
-            box-shadow: 0 10px 35px rgba(160, 100, 130, 0.15);
-        }
+.wrapper {
+    width: 100%;
+    min-height: 100vh;
+    text-align: center;
+    padding: 35px 15px 60px;
+    position: relative;
+}
 
-        .top-decoration {
-            font-size: 30px;
-            letter-spacing: 10px;
-            margin-bottom: 20px;
-        }
+.instruction {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8275a6;
+    margin: 15px 0 25px;
+    position: relative;
+    z-index: 2;
+}
 
-        .small-title {
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            font-size: 13px;
-            color: #b77a95;
-            margin-bottom: 15px;
-        }
+/* FALLING SNOW */
 
-        h1 {
-            font-size: clamp(40px, 8vw, 65px);
-            color: #bd7895;
-            line-height: 1.1;
-            margin-bottom: 15px;
-        }
+.snowflake {
+    position: fixed;
+    top: -30px;
+    color: white;
+    font-size: 22px;
+    opacity: 0.8;
+    pointer-events: none;
+    z-index: 0;
+    animation: snowfall linear infinite;
+}
 
-        .subtitle {
-            font-size: 20px;
-            font-style: italic;
-            margin-bottom: 30px;
-        }
+.snowflake:nth-child(1) { left: 5%; animation-duration: 9s; }
+.snowflake:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 2s; }
+.snowflake:nth-child(3) { left: 30%; animation-duration: 10s; animation-delay: 4s; }
+.snowflake:nth-child(4) { left: 45%; animation-duration: 13s; animation-delay: 1s; }
+.snowflake:nth-child(5) { left: 60%; animation-duration: 11s; animation-delay: 3s; }
+.snowflake:nth-child(6) { left: 75%; animation-duration: 9s; animation-delay: 5s; }
+.snowflake:nth-child(7) { left: 90%; animation-duration: 14s; animation-delay: 2s; }
 
-        .divider {
-            width: 100px;
-            height: 2px;
-            background: #e6b6ca;
-            margin: 25px auto;
-        }
+@keyframes snowfall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
 
-        .birthday-person {
-            font-size: 35px;
-            color: #9f617d;
-            margin: 20px 0;
-        }
+/* BIRTHDAY CARD */
 
-        .details {
-            margin: 30px 0;
-            line-height: 2;
-            font-size: 17px;
-        }
+.card-container {
+    width: 100%;
+    max-width: 430px;
+    margin: 20px auto;
+    position: relative;
+    z-index: 2;
+}
 
-        .details strong {
-            color: #b47791;
-            display: block;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-top: 15px;
-        }
+.birthday-card {
+    position: relative;
+    width: 100%;
+    min-height: 720px;
+    border-radius: 20px;
+    background: #fffaff;
+    border: 3px solid #d9c9ec;
+    box-shadow: 0 15px 40px rgba(100, 100, 160, 0.2);
+    overflow: hidden;
+}
 
-        .countdown-box {
-            background: #fceaf1;
-            border-radius: 15px;
-            padding: 20px;
-            margin: 25px 0;
-        }
+/* FRONT COVER */
 
-        .countdown-title {
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-size: 12px;
-            margin-bottom: 10px;
-            color: #b47791;
-        }
+.card-cover {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: linear-gradient(150deg, #dce8fa, #e9d9f2, #f8e3ef);
+    border-radius: 17px;
+    padding: 30px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.9s ease, opacity 0.7s ease;
+}
 
-        #countdown {
-            font-size: 24px;
-            font-weight: bold;
-            color: #a6607f;
-        }
+.card-cover::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 2px dashed #b9acd9;
+    border-radius: 12px;
+    pointer-events: none;
+}
 
-        .rsvp-button {
-            display: inline-block;
-            background: #c889a4;
-            color: white;
-            padding: 14px 35px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            letter-spacing: 1px;
-            transition: 0.3s;
-            margin-top: 10px;
-        }
+.cover-snow {
+    color: #fff;
+    font-size: 26px;
+    letter-spacing: 10px;
+    margin: 10px 0;
+}
 
-        .rsvp-button:hover {
-            background: #a96d89;
-            transform: translateY(-2px);
-        }
+.cover-bow {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
 
-        .footer {
-            font-style: italic;
-            font-size: 15px;
-            margin-top: 25px;
-            color: #b88a9e;
-        }
+/* DAISY PHOTO */
 
-        @media (max-width: 480px) {
-            .invitation {
-                padding: 35px 20px;
-            }
+.daisy-photo {
+    display: block;
+    width: 230px;
+    height: 245px;
+    object-fit: contain;
+    border-radius: 15px;
+    margin: 12px auto;
+    filter: drop-shadow(0 6px 10px rgba(120, 100, 150, 0.15));
+}
 
-            .details {
-                font-size: 15px;
-            }
+.card-cover h1 {
+    color: #8e79b0;
+    font-size: 35px;
+    margin: 12px 0;
+    line-height: 1.2;
+}
 
-            #countdown {
-                font-size: 19px;
-            }
-        }
-    </style>
+.cover-subtitle {
+    color: #8d80a9;
+    font-style: italic;
+    font-size: 15px;
+    margin: 8px 0;
+}
+
+/* OPEN CARD BUTTON */
+
+.open-button {
+    background: linear-gradient(135deg, #b9a6dc, #e1aeca);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 30px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 18px;
+    box-shadow: 0 5px 15px rgba(150, 120, 180, 0.2);
+    transition: 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.open-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(150, 120, 180, 0.3);
+}
+
+/* INSIDE OF CARD */
+
+.card-inside {
+    width: 100%;
+    min-height: 720px;
+    padding: 28px 25px;
+    background: linear-gradient(160deg, #fffaff, #f1f5ff);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.inside-bow {
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+.inside-snow {
+    font-size: 22px;
+    letter-spacing: 8px;
+    color: #9caee0;
+    margin: 8px 0;
+}
+
+.card-inside h1 {
+    font-size: 34px;
+    color: #927eaf;
+    margin: 10px 0;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 13px;
+    font-style: italic;
+    color: #8b83a6;
+    margin: 8px 0;
+}
+
+.name {
+    font-size: 29px;
+    color: #bd83a9;
+    margin: 15px 0;
+}
+
+.divider {
+    width: 90px;
+    height: 2px;
+    background: #c9b9e4;
+    margin: 12px auto;
+}
+
+.details {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 12px 0;
+    color: #665b83;
+}
+
+.details strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #a27eaf;
+    margin-top: 9px;
+}
+
+.duck-decoration {
+    font-size: 30px;
+    margin: 5px 0;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    width: 100%;
+    background: #e9eafa;
+    border: 1px solid #d5d3ec;
+    border-radius: 12px;
+    padding: 13px 8px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: #756b99;
+}
+
+#timer {
+    font-weight: bold;
+    margin-top: 7px;
+    font-size: 13px;
+    color: #9277a9;
+}
+
+/* RSVP */
+
+.rsvp {
+    display: inline-block;
+    background: linear-gradient(135deg, #b9a6dc, #e1aeca);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.rsvp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(150, 120, 180, 0.3);
+}
+
+/* CLOSE BUTTON */
+
+.close-button {
+    display: block;
+    border: none;
+    background: transparent;
+    color: #9b83b0;
+    margin: 15px auto 0;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* OPEN ANIMATION */
+
+.birthday-card.open .card-cover {
+    transform: translateY(-105%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* FOOTER */
+
+.bottom-text {
+    color: #8d80a9;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* MOBILE */
+
+@media(max-width: 450px) {
+    .wrapper {
+        padding: 20px 12px 40px;
+    }
+
+    .card-container {
+        max-width: 100%;
+    }
+
+    .birthday-card {
+        min-height: 700px;
+    }
+
+    .card-cover {
+        padding: 25px 15px;
+    }
+
+    .daisy-photo {
+        width: 210px;
+        height: 225px;
+    }
+
+    .card-cover h1 {
+        font-size: 30px;
+    }
+
+    .card-inside {
+        padding: 25px 18px;
+    }
+
+    .card-inside h1 {
+        font-size: 30px;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <div class="invitation">
+<div class="wrapper">
 
-        <div class="top-decoration">♡ ✧ ♡</div>
+    <!-- FALLING SNOW -->
 
-        <p class="small-title">You are invited to celebrate</p>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❆</div>
+    <div class="snowflake">❄</div>
+    <div class="snowflake">❅</div>
+    <div class="snowflake">❄</div>
 
-        <h1>Birthday Party</h1>
+    <p class="instruction" id="instruction">
+        A little winter birthday surprise awaits...
+    </p>
 
-        <p class="subtitle">Celebrating another year of memories, laughter & love</p>
+    <div class="card-container">
 
-        <div class="divider"></div>
+        <div class="birthday-card" id="birthdayCard">
 
-        <div class="birthday-person">
-            Jane
+            <!-- INSIDE OF BIRTHDAY CARD -->
+
+            <div class="card-inside">
+
+                <div class="inside-bow">🎀</div>
+
+                <div class="inside-snow">❄ ✧ ❄</div>
+
+                <p class="subtitle">
+                    You're invited to a magical celebration
+                </p>
+
+                <h1>Winter Wonderland</h1>
+
+                <p class="subtitle">
+                    A little snow, a little sparkle, and lots of fun!
+                </p>
+
+                <div class="divider"></div>
+
+                <div class="name">
+                    Birthday Girl
+                </div>
+
+                <p style="font-size: 13px;">
+                    Join me for a birthday filled with
+                    love, laughter, and winter magic!
+                </p>
+
+                <div class="duck-decoration">
+                    💗 🎀 💗 🎀
+                </div>
+
+                <div class="details">
+
+                    <strong>❄ Date ❄</strong>
+                    Saturday, December 19, 2026
+
+                    <strong>♡ Time ♡</strong>
+                    6:00 PM
+
+                    <strong>❄ Location ❄</strong>
+                    Venue Name<br>
+                    Street Address
+
+                    <strong>🎀 Dress Code 🎀</strong>
+                    Winter Pastels & Bows
+
+                </div>
+
+                <div class="countdown">
+
+                    <p>❄ Countdown to the celebration ❄</p>
+
+                    <div id="timer">
+                        Loading...
+                    </div>
+
+                </div>
+
+                <!-- GMAIL RSVP BUTTON -->
+
+                <a class="rsvp"
+                   href="https://mail.google.com/mail/?view=cm&fs=1&to=you@example.com&su=Birthday%20RSVP"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    RSVP HERE ♡
+                </a>
+
+                <div class="inside-snow">
+                    ❄ ✧ ❄
+                </div>
+
+                <button class="close-button" onclick="closeCard()">
+                    Close birthday card
+                </button>
+
+            </div>
+
+            <!-- FRONT COVER -->
+
+            <div class="card-cover">
+
+                <div class="cover-snow">
+                    ❄ ✧ ❄
+                </div>
+
+                <div class="cover-bow">
+                    🎀
+                </div>
+
+                <img
+                    src="DDBP.jpeg"
+                    alt="Daisy Duck celebrating with a birthday cake"
+                    class="daisy-photo"
+                >
+
+                <h1>You're Invited!</h1>
+
+                <p class="cover-subtitle">
+                    Join me for a winter wonderland celebration
+                </p>
+
+                <div class="cover-snow">
+                    ❄ ♡ ❄
+                </div>
+
+                <button class="open-button" onclick="openCard()">
+                    Open Your Card ♡
+                </button>
+
+                <p class="cover-subtitle" style="margin-top: 20px;">
+                    A special day awaits...
+                </p>
+
+            </div>
+
         </div>
-
-        <p>Join us for a special day filled with fun, food, and celebration!</p>
-
-        <div class="details">
-
-            <strong>Date</strong>
-            Saturday, December 12, 2026
-
-            <strong>Time</strong>
-            12:00 PM
-
-            <strong>Location</strong>
-            123 Road
-
-        </div>
-
-        <div class="countdown-box">
-            <p class="countdown-title">Countdown to the celebration</p>
-            <div id="countdown">Loading countdown...</div>
-        </div>
-
-        <a class="rsvp-button"
-           href="itsnototter404@gmail.com">
-            RSVP HERE
-        </a>
-
-        <p class="footer">Can't wait to celebrate with you! ♡</p>
 
     </div>
 
-    <script>
-        const partyDate = new Date("2026-12-12T12:00:00").getTime();
+    <p class="bottom-text">
+        Made with love, bows & a little winter magic ♡
+    </p>
 
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = partyDate - now;
+</div>
 
-            if (distance <= 0) {
-                document.getElementById("countdown").innerHTML =
-                    "The celebration is here! 🎉";
-                return;
-            }
+<script>
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((distance / (1000 * 60)) % 60);
-            const seconds = Math.floor((distance / 1000) % 60);
+// OPEN BIRTHDAY CARD
 
-            document.getElementById("countdown").innerHTML =
-                days + " days " +
-                hours + " hours " +
-                minutes + " minutes " +
-                seconds + " seconds";
-        }
+function openCard() {
 
-        updateCountdown();
-        setInterval(updateCountdown, 1000);
-    </script>
+    document.getElementById("birthdayCard")
+        .classList.add("open");
+
+    document.getElementById("instruction").innerText =
+        "Your winter wonderland invitation awaits! ❄";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// CLOSE BIRTHDAY CARD
+
+function closeCard() {
+
+    document.getElementById("birthdayCard")
+        .classList.remove("open");
+
+    document.getElementById("instruction").innerText =
+        "A little winter birthday surprise awaits...";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// COUNTDOWN
+
+// CHANGE THIS TO YOUR PARTY DATE AND TIME
+
+const partyDate = new Date("2026-12-19T18:00:00").getTime();
+
+function updateCountdown() {
+
+    const now = new Date().getTime();
+    const distance = partyDate - now;
+
+    if (distance <= 0) {
+
+        document.getElementById("timer").innerText =
+            "It's party time! 🎂";
+
+        return;
+    }
+
+    const days = Math.floor(
+        distance / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (distance / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (distance / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (distance / 1000) % 60
+    );
+
+    document.getElementById("timer").innerText =
+        days + " days " +
+        hours + " hrs " +
+        minutes + " mins " +
+        seconds + " secs";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+</script>
 
 </body>
 </html>
